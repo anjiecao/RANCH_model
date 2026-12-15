@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: GalRaz/pkbb_paper_writing
-          ref: 171450f5d9b308f27a4f95efaa9e705a5eab2165
+          ref: 25ac58d3a4f87a28eab4e1adfedd64d036effd98
           path: ranch_root/pkbb_paper_writing
       - uses: actions/checkout@v7
         with:

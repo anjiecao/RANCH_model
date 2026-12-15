@@ -20,6 +20,7 @@ FILES = [
     "pkbb_paper_writing/data/results_plots/exp2_infant_plot.csv",
     "pkbb_paper_writing/data/results_plots/exp2_adult_plot.csv",
     "pkbb_paper_writing/data/results_plots/exp1_adult_sim_plot.csv",
+    "pkbb_paper_writing/data/results_plots/exp1_infant_sim_plot.csv",
     "RANCH_cluster/sim_info/trial_info/stimulus_type/infants/stimuli_pair_info.csv",
     "RANCH_cluster/sim_info/trial_info/stimulus_type/adults/stimuli_pair_info.csv",
 ]
