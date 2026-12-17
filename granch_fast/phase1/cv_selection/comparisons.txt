@@ -1,0 +1,33 @@
+ADULTS Exp. 1 (10-fold over participants, 75 conditions)
+constant_rmse    0.515
+ceiling_rmse     0.328
+ceiling_r2       0.673
+linear_rmse      0.435
+linear_r2        0.330
+  R2 mi_concept - surprisal_b: -0.009 [-0.018, +0.000]  P(>0) 0.026
+  R2 mi_concept - kl_concept: +0.117 [+0.097, +0.134]  P(>0) 1.000
+  R2 surprisal_b - kl_concept: +0.126 [+0.107, +0.143]  P(>0) 1.000
+ADULTS Exp. 2 (Monte-Carlo spread only)
+  mi_concept   r of the 8-family mean +0.897; R2 of each family 0.796 (sd 0.024); R2 of the two 4-family halves 0.815 0.792
+  kl_concept   r of the 8-family mean +0.890; R2 of each family 0.777 (sd 0.018); R2 of the two 4-family halves 0.781 0.798
+  surprisal_b  r of the 8-family mean +0.786; R2 of each family 0.601 (sd 0.037); R2 of the two 4-family halves 0.601 0.628
+INFANTS Exp. 1 (split halves of participants, 15 conditions)
+constant_rmse    4.363
+ceiling_rmse     5.205
+ceiling_r2       0.107
+linear_rmse      3.766
+linear_r2        0.388
+  R2 mi_concept - surprisal_b: +0.048 [-0.035, +0.118]  P(>0) 0.884
+  R2 mi_concept - kl_concept: +0.019 [-0.062, +0.085]  P(>0) 0.673
+  R2 surprisal_b - kl_concept: -0.030 [-0.084, +0.025]  P(>0) 0.159
+INFANTS Exp. 2 (five test types)
+  participants: [50, 64]
+  mi_concept   r +0.693 [+0.119, +0.942]
+  kl_concept   r +0.615 [+0.023, +0.918]
+  surprisal_b  r +0.676 [+0.089, +0.937]
+  eig_code     r -0.649 [-0.930, -0.061]
+  mi           r -0.532 [-0.862, -0.032]
+  kl           r +0.177 [-0.421, +0.691]
+  r mi_concept - surprisal_b: +0.016 [-0.050, +0.092]  P(>0) 0.685
+  r mi_concept - kl_concept: +0.073 [+0.016, +0.101]  P(>0) 0.993
+  r surprisal_b - kl_concept: +0.056 [-0.033, +0.113]  P(>0) 0.903
