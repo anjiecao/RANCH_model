@@ -27,7 +27,7 @@ from ranch import crossval, data, pipeline, selection               # noqa: E402
 from ranch.linking import scaled_fit                                # noqa: E402
 from ranch.settings import spec                                     # noqa: E402
 
-LONG, T_LONG = ["kl_concept", "surprisal_b"], 400
+LONG, T_LONG = ["kl_concept", "surprisal_b", "mi", "kl"], 400      # mi and kl (35% and 71% past 200 samples) added 2026-12-18
 VT = data.VIOLATION_TYPES
 
 
