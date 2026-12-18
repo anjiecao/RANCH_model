@@ -1,7 +1,9 @@
 """Sherlock job behind two checks of 2026-12-17 (tasks, locks and takeover as adult_cv_selection.work):
   long    the infant cells of record for concept KL and surprisal put 22% and 7% of their expected looking past the 200
-          simulated samples (the tail is integrated at the last simulated value). Batches 1-2 of the final stage of
-          infant_cv_selection.py are repeated with the same seeds and 400 simulated samples (Exp. 1 and Exp. 2).
+          simulated samples (the tail is integrated at the last simulated value). The 8 batches of the final stage of
+          infant_cv_selection.py are repeated with the same seeds and 400 simulated samples (Exp. 1 and Exp. 2). Batches
+          1-2 ran first (2026-12-17): concept KL moved (CV R2 .42 -> .46, first-trial samples 210 -> 172, .02% left past
+          the horizon), surprisal did not (.418 -> .424), so the 400-sample runs are the record for these two cells.
   joint   the cells in the 10 best pairs under each constraint of joint_scaling_paper.py, re-evaluated like the
           shortlists: infants on 32 fresh rollouts of every sequence (seeds 7_900_000 + i), adults on 4 rollouts of every
           stimulus pair (8_100_000 + i).
@@ -45,7 +47,7 @@ def long_exp2(row, seed, procs):
 def tasks():
     W = I.winners(f"{P1}/cv_selection/infant_cv")
     t = [(f"long_{m}_{e}_f{k}", W[m], fn, base + 1000 * k + A.VARIABLES.index(m))                 # the final stage's seeds
-         for k in (1, 2) for e, fn, base in (("exp1", long_exp1, 9_500_000), ("exp2", long_exp2, 9_600_000)) for m in LONG]
+         for k in range(1, 9) for e, fn, base in (("exp1", long_exp1, 9_500_000), ("exp2", long_exp2, 9_600_000)) for m in LONG]
     gi, ga = J.top_cells(P1)
     t += [(f"joint_infant_{n:02d}", r, I.exp1, 7_900_000 + n) for n, r in gi.iterrows()]
     t += [(f"joint_adult_{n:02d}", r, A.exp1, 8_100_000 + n) for n, r in ga.iterrows()]
@@ -62,7 +64,7 @@ def summarize(out):
         print(f"{len(R)} {pop} cells re-evaluated")
     cv = crossval.infants(reps=400); h2 = data.load_exp2_human_infants(); rows = []
     for m in LONG:
-        for T, src, pat in ((200, f"{P1}/cv_selection/infant_cv", "final_{m}_{e}_f[12]"), (T_LONG, out, "long_{m}_{e}_f[12]")):
+        for T, src, pat in ((200, f"{P1}/cv_selection/infant_cv", "final_{m}_{e}_f[1-8]"), (T_LONG, out, "long_{m}_{e}_f[1-8]")):
             r1 = [json.load(open(f)) for f in sorted(glob.glob(f"{src}/results/{pat.format(m=m, e='exp1')}.json"))]
             r2 = [json.load(open(f)) for f in sorted(glob.glob(f"{src}/results/{pat.format(m=m, e='exp2')}.json"))]
             rec = dict(metric=m, T_max=T, batches_exp1=len(r1), batches_exp2=len(r2))
