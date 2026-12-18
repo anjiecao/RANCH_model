@@ -1,0 +1,43 @@
+
+grid, through the origin (paper): 2496 infant x 352 adult cells; joint RMSE min 0.997 s, median 2.824 s
+
+grid, with intercept: 2496 infant x 352 adult cells; joint RMSE min 0.960 s, median 1.441 s
+                 statistic                 constraint  joint_rmse      a     b  rmse_infants  rmse_adults  r2_infants  r2_adults  infant_first  adult_first                                                                params_infant_adult
+through the origin (paper)    everything shared but w       1.009  0.000 1.098         2.355        0.336       0.600      0.430        18.068        2.812      V 1/1 | alpha 1/1 | beta 0.1/0.1 | sd 1/1 | sigma 0.1/0.1 | w 6.8e-05/3.2e-02
+through the origin (paper)            sigma_true free       1.009  0.000 1.098         2.355        0.336       0.600      0.430        18.068        2.812      V 1/1 | alpha 1/1 | beta 0.1/0.1 | sd 1/1 | sigma 0.1/0.1 | w 6.8e-05/3.2e-02
+through the origin (paper)                sd_eps free       1.006  0.000 1.099         2.354        0.327       0.600      0.534        18.068        3.000    V 1/1 | alpha 1/1 | beta 0.1/0.1 | sd 1/0.5 | sigma 0.1/0.1 | w 6.8e-05/3.2e-02
+through the origin (paper) sd_eps and sigma_true free       1.006  0.000 1.099         2.354        0.327       0.600      0.534        18.068        3.000    V 1/1 | alpha 1/1 | beta 0.1/0.1 | sd 1/0.5 | sigma 0.1/0.1 | w 6.8e-05/3.2e-02
+through the origin (paper)   prior free, noise shared       0.997  0.000 0.263         2.386        0.233       0.509      0.711        74.232       11.156 V 3/1 | alpha 10/1 | beta 0.1/0.1 | sd 0.5/0.5 | sigma 0.1/0.1 | w 2.7e-06/3.2e-04
+through the origin (paper)                   all free       0.997  0.000 0.263         2.386        0.233       0.509      0.711        74.232       11.156 V 3/1 | alpha 10/1 | beta 0.1/0.1 | sd 0.5/0.5 | sigma 0.1/0.1 | w 2.7e-06/3.2e-04
+            with intercept    everything shared but w       0.993  0.292 0.053         2.355        0.272       0.423      0.591       386.593       46.740    V 3/3 | alpha 10/10 | beta 0.1/0.1 | sd 1/1 | sigma 0.2/0.2 | w 1.9e-07/3.2e-05
+            with intercept            sigma_true free       0.992  1.013 0.041         2.322        0.321       0.494      0.640       471.997       37.323  V 1/1 | alpha 1/1 | beta 0.1/0.1 | sd 0.5/0.5 | sigma 0.3/0.2 | w 1.0e-07/3.2e-05
+            with intercept                sd_eps free       0.982 -3.650 5.318         2.299        0.318       0.489      0.418         4.601        1.198  V 1/1 | alpha 1/1 | beta 0.1/0.1 | sd 0.1/0.5 | sigma 0.1/0.1 | w 3.2e-03/1.0e+00
+            with intercept sd_eps and sigma_true free       0.982 -3.650 5.318         2.299        0.318       0.489      0.418         4.601        1.198  V 1/1 | alpha 1/1 | beta 0.1/0.1 | sd 0.1/0.5 | sigma 0.1/0.1 | w 3.2e-03/1.0e+00
+            with intercept   prior free, noise shared       0.966 -3.749 0.509         2.314        0.220       0.455      0.843        47.689       14.125     V 3/3 | alpha 10/1 | beta 0.1/0.1 | sd 1/1 | sigma 0.1/0.1 | w 1.0e-05/1.0e-04
+            with intercept                   all free       0.960 -6.202 0.283         2.242        0.318       0.538      0.696        92.592       34.052   V 3/1 | alpha 10/1 | beta 0.1/0.1 | sd 0.5/1 | sigma 0.1/0.2 | w 1.4e-06/3.2e-05
+
+SENSITIVITY (through the origin): each cell's best joint RMSE, by parameter value
+population   parameter  value  best   p10  median  n_cells
+   infants     V_prior    1.0 0.998 1.081   1.249     1248
+   infants     V_prior    3.0 0.997 1.112   1.296     1248
+   infants alpha_prior    1.0 0.998 1.096   1.304     1248
+   infants alpha_prior   10.0 0.997 1.096   1.240     1248
+   infants  beta_prior    0.1 0.997 1.061   1.208     1248
+   infants  beta_prior    1.0 1.102 1.140   1.310     1248
+   infants  sd_epsilon    0.1 1.000 1.098   1.300      832
+   infants  sd_epsilon    0.5 0.997 1.094   1.268      832
+   infants  sd_epsilon    1.0 0.998 1.096   1.267      832
+   infants  sigma_true    0.1 0.997 1.047   1.460      624
+   infants  sigma_true    0.2 1.004 1.073   1.238      624
+   infants  sigma_true    0.3 1.015 1.112   1.247      624
+   infants  sigma_true    0.5 1.055 1.145   1.255      624
+    adults     V_prior    1.0 0.997 1.008   1.033      176
+    adults     V_prior    3.0 0.998 1.014   1.037      176
+    adults alpha_prior    1.0 0.997 1.006   1.032      176
+    adults alpha_prior   10.0 0.998 1.016   1.039      176
+    adults  beta_prior    0.1 0.997 1.014   1.040      176
+    adults  beta_prior    1.0 0.998 1.009   1.031      176
+    adults  sd_epsilon    0.5 0.997 1.010   1.035      176
+    adults  sd_epsilon    1.0 0.998 1.009   1.036      176
+    adults  sigma_true    0.1 0.997 1.008   1.035      176
+    adults  sigma_true    0.2 0.999 1.015   1.036      176
