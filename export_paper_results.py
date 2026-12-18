@@ -217,7 +217,8 @@ def joint_scaling(paper):
     r2 = (n * Sxy - Sx * Sy) ** 2 / ((n * Sxx - Sx ** 2) * (n * Syy - Sy ** 2))
     off = 100000                                                    # adult cells' ids, so one table describes both populations
     pd.DataFrame(dict(p_i=np.repeat(np.arange(len(gi)), len(ga)), p_a=off + np.tile(np.arange(len(ga)), len(gi)),
-                      rsquared=r2.ravel().round(4), rmse=R.ravel().round(4))).to_csv(f"{paper}/data/model_results/joint_scaling_fits.csv.gz", index=False)
+                      rsquared=r2.ravel().round(4), rmse=R.ravel().round(4))).to_csv(f"{paper}/data/model_results/joint_scaling_fits.csv.gz", index=False,
+                                                          compression={"method": "gzip", "mtime": 0})    # no timestamp: a rerun gives the same bytes
     par = ["V_prior", "alpha_prior", "beta_prior", "sd_epsilon", "sigma_true", "world_EIGs"]
     info = pd.concat([gi[par].assign(param_id=range(len(gi)), population="infants"), ga[par].assign(param_id=off + np.arange(len(ga)), population="adults")])
     info["world_EIGs"] = info.world_EIGs.map(lambda w: float(f"{w:.2g}"))          # printed in the supplement

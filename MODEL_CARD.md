@@ -140,6 +140,14 @@ sbatch sherlock/pipeline.sbatch              # every table: about 6 h (infants, 
 python -m ranch figures && Rscript granch_fast/plot_paper_panels.R     # the note's figure data and figures
 ```
 
+**Exporting to the manuscript.** `python export_paper_results.py <paper checkout>` writes everything the manuscript
+reads from the model into `<paper checkout>/data/model_results/`: Table 1 (`table1.csv`), every headline number with
+its provenance (`results.json`), the bootstrap comparisons between linking variables, the joint-scaling fits, and the
+per-setting and figure files in the formats of the v2 manuscript. It reads only the committed record under
+`granch_fast/phase1/`, takes about 15 s, and gives the same bytes on a rerun; `README.md` in the output folder
+describes each file, and `granch_fast/tests/test_export.py` checks the output. The manuscript's v2 model outputs
+are not touched.
+
 Every stochastic stage takes explicit seeds (documented in `ranch.pipeline` / `ranch.selection`); golden
 tests pin the tables of record; the pipeline was verified bit-for-bit against the scripts that produced the
 earlier results (`sherlock/logs/step3f_verdict_2026-09-17.txt`). The suite passes on Python 3.12 / numpy
