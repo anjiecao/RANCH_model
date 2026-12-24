@@ -26,6 +26,12 @@ linear eps axis that parked the eps posterior between two nodes; six of the expe
 on 120 log-spaced eps nodes and every stimulus pair the shortlist protocol selects V3 a1 b0.1, sd_eps 1,
 sigma_true .1, w 3.2e-5 -- R2 .890 [.853, .907], Exp-2 .778 [.710, .813] (settings.QUADRATURE, pipeline.PAIRS;
 job 44122930). The adult numbers of the paragraphs above are superseded; the infant ones stand.
+
+2026-12-17/24: both cells are now selected by the statistic the paper describes, cross-validation over participants
+(ranch.crossval; infants split halves, adults 10-fold), and scored on the average of 8 independent runs. Same prior and
+noise belief in both populations, as before; the infants' threshold moves from 1e-5 to 5.2e-6 (their grid was extended
+downwards and simulates 200 samples without a cap), the adult cell is unchanged. All fit numbers above are superseded:
+see MODEL_CARD.md and granch_fast/phase1/cv_selection/.
 """
 from dataclasses import dataclass
 
@@ -50,18 +56,16 @@ CANONICAL = NamedConfiguration(
     name="canonical: noisy world + inferred eps + concept EIG (eps a nuisance)",
     model=Model(Prior(0.0, 3.0, 1.0, 0.1, (0.001, 1.5)), LearnerNoise.inferred(1e-3, 1.0, (1e-3, 1.2)),
                 quadrature=Quadrature(n_sigma=80, n_eps=30)),
-    sigma_true=0.2, variable=EIGConcept, w_infants=1e-5, w_adults=10 ** -4.5,
+    sigma_true=0.2, variable=EIGConcept, w_infants=5.179474679e-6, w_adults=10 ** -4.5,
     adult_model=Model(Prior(0.0, 3.0, 1.0, 0.1, (0.001, 1.5)), LearnerNoise.inferred(1e-3, 1.0, (1e-3, 1.2)),
                       quadrature=Quadrature(n_sigma=80, n_eps=120, spacing="log")),     # settings.QUADRATURE["adults"]
     adult_sigma_true=0.1,
     note="each population at its own best cell (MCF, 2026-09-16: world noise may differ between populations): "
-         "infants sigma_true .2 / sd_eps 1 -> R2 .747 +/- .025 on 32 fresh rollouts (grid .755; hab .87 dis 1.12); "
-         "adults (regeneration of 2026-09-18, job 44122930: 120 log eps nodes, shortlist protocol over every stimulus "
-         "pair) sigma_true .1 / sd_eps 1 / w 3.2e-5 -> 21-cond .890 [.853, .907] on 1180 pairs x 4 rollouts, independent "
-         "seeds (CV RMSE 121 ms; hab .85 dis 1.11); Exp-2 carried .51 / .78 [.71, .81] with the correct violation "
-         "orderings. The beta < .1 and nu < 1 extensions do not beat it (.872, .62). Superseded: the 80x30-quadrature, "
-         "6-pair record (sd_eps .5, w 1e-4: .851), whose eps axis inflated and whose pair sample distorted the curves "
-         "(sherlock/logs/quadrature_check_adults_2026-09-18.txt)")
+         "selected by cross-validation over participants, scored on the average of 8 independent runs (December 2026 record, "
+         "granch_fast/phase1/cv_selection). Infants sigma_true .2 / w 5.2e-6 -> split-half R2 .467, RMSE 3.56 s (hab .92 dis "
+         "1.08); adults sigma_true .1 / w 3.2e-5 -> 10-fold R2 .628, RMSE .344 s (hab .84 dis 1.12). Carried to Exp 2: R2 .48 "
+         "/ .81, animacy > identity > number > pose in both. The beta < .1 and nu < 1 extensions did not beat the adult cell "
+         "on the September statistic")
 
 TOTAL_EIG_REFERENCE = NamedConfiguration(
     name="reference: noisy world + inferred eps + total EIG (information about eps included)",

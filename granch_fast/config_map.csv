@@ -3,7 +3,7 @@ config,hab,dis,kind
 PUBLISHED: noiseless + inferred eps + implemented EIG + grid,0.34213487456205405,2.8048168646890477,works
 CORRECTED: noiseless + FIXED eps + implemented EIG,0.5485220729816845,1.5802203148892568,works
 "noiseless + inferred eps, EXACT inference (any DV; degenerate)",0.508398769017824,1.000000000000032,fails
-noisy + inferred eps + implemented EIG,0.8922961437998752,0.9838945982999472,fails
-noisy + inferred eps + total EIG (incl. information about eps),0.6389206882810533,1.031064688802921,fails
-CONCEPTUAL: noisy + inferred eps + CONCEPT EIG (eps a nuisance),0.8729929330026176,1.1178357257532687,works
+noisy + inferred eps + implemented EIG,0.9093326912232464,0.9402588342571488,fails
+noisy + inferred eps + total EIG (incl. information about eps),0.793163693476203,0.9873014707206732,fails
+CONCEPTUAL: noisy + inferred eps + CONCEPT EIG (eps a nuisance),0.9208764014200834,1.073573295392501,works
 noiseless + fixed eps + true EIG (max-dishab setting),0.9334971888148316,1.176685947416619,fails

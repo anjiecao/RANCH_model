@@ -1,10 +1,10 @@
 # Report v3, figures C1-C4: the paper's Figures 4-7 with three panels each --
 #   behaviour | RANCH as published (the paper's own plot data) | RANCH with the concept EIG.
-# The concept-EIG panel reads paper_panels_concept.csv (python -m ranch figures): native sample counts
+# The concept-EIG panel reads paper_panels_record.csv (sherlock/diagnostics/record_vs_published.py: the December 2026
+# record; paper_panels_concept.csv from `python -m ranch figures` is the September statistic's cell): native sample counts
 # already mapped to seconds by the affine linking that the reported statistics use (slope >= 0).
 # One y-axis per figure, so amplitudes are comparable across the three panels. Error bars: +/- 1 SE -- over participants
-# for behaviour, over stimulus units for the concept-EIG model (se_stim_scaled: stimulus pairs, or an infant condition's
-# stimulus rows; the Monte-Carlo SE over rollouts, se_scaled, is smaller and stays in the table).
+# for behaviour, over the 8 independent simulation runs for the concept-EIG model (column se_stim_scaled).
 
 suppressMessages({library(dplyr); library(readr); library(tidyr); library(ggplot2); library(ggthemes); library(cowplot)})
 RANCH <- Sys.getenv("RANCH_ROOT", "/Users/mcfrank/Projects/ranch")
@@ -16,7 +16,7 @@ VCOL <- c(familiar = "#268bd2", pose = "#859900", identity = "#cb4b16", number =
 PUB <- "RANCH as published"; CON <- "RANCH with the concept EIG"
 theme_p <- function() theme_few(13) + theme(plot.title = element_text(size = 12.5), legend.position = "none")
 se <- function(v) sd(v) / sqrt(length(v))
-concept <- read_csv(file.path(GF, "paper_panels_concept.csv"), show_col_types = FALSE)
+concept <- read_csv(file.path(GF, "paper_panels_record.csv"), show_col_types = FALSE)
 beh1 <- suppressWarnings(read_csv(file.path(PAPER, "exp1_data_plot.csv"), show_col_types = FALSE, guess_max = 50000)) %>% mutate(tt = tolower(tt))
 lines_panel <- function(d, ttl, xlab, ylab, ylim, breaks, legend = FALSE, legend_pos = c(.8, .16)) {
   if (!"se" %in% names(d)) d$se <- NA_real_                       # Monte-Carlo SE of a model mean, where the tables carry it

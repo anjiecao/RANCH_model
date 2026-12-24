@@ -1,0 +1,20 @@
+Cost of the December 2026 record, from sacct (allocated core-hours = elapsed x cores; an upper bound on CPU use) and, where a job
+did more than one thing, from the stage times in its log. Compiled 2026-12-24 by Claude Opus 5.6.
+
+stage                                                   job(s)                                  core-hours
+infant grid, 96 settings, 5 variables + concept KL,     45221411 (7.20 h of it), 45221412       510      = 5.3 per setting
+  8 rollouts x 480 sequences x 200 samples                (14.04 h), 24 cores
+adult grid, 32 settings, 5 variables                    44122930, stage 'adults ext' (20.16 h)  484
+  + concept KL                                          44981351, stage 'adults ext' (1.86 h)    45      = 16.5 per setting
+adult shortlist, September (still used)                 44122930, stage 'winners adults'        462
+adult shortlist, CV additions                           55975200, 55975201, 55975202            348
+adult settings of record, 6 variables x 8 families,     55975204, 55975205, 55975206           1211      = 202 per variable
+  both experiments
+infant shortlist                                        55975264, 55975266, 55975275            516
+infant settings of record, 6 variables x 8 batches      55975276, 55975281, 55975284            349
+infant 400-sample reruns, 4 variables x 8 batches       56345133, 56345134                      210
+joint-scaling re-evaluation, 16 + 26 settings           56227861, 56227863                      171
+total                                                                                          4306      = 7.5 days of one 24-core node
+
+Not included: exploratory grids (nu < 1, beta < .1), diagnostics, the noiseless configurations, superseded runs. Scoring, joint scaling
+over the grid and the manuscript export take seconds to minutes on a laptop.

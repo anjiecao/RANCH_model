@@ -1,10 +1,12 @@
 """export_paper_results.py: the files the manuscript reads, regenerated from the committed record into an empty folder."""
 import json
+import os
 
 import pandas as pd
 import pytest
 
 import export_paper_results as E
+from make_golden import record_numbers
 
 MODELS = ["EIG", "KL", "Surprisal"]
 
@@ -35,6 +37,16 @@ def test_table1_agrees_with_results_json(out):
         assert t.loc[m, "adult_best_rmse"] == pytest.approx(r["exp1"]["adults"][m]["best_rmse"])
     assert set(r["infant_rows_past_horizon"]) == {"Total EIG"}                       # not a row of the manuscript's table
     assert all(r["exp1"]["infants"][m]["simulated_samples"] == 400 for m in ("KL", "Surprisal"))
+
+
+def test_record_matches_the_golden(out):
+    """The numbers the manuscript uses, pinned (golden.json is regenerated only deliberately, by make_golden.py)."""
+    golden = json.load(open(f"{os.path.dirname(os.path.abspath(__file__))}/golden.json"))["record"]
+    now = record_numbers(json.load(open(f"{out}/results.json")))
+    assert set(now) == set(golden)
+    for key, vals in golden.items():
+        for k, v in vals.items():
+            assert now[key][k] == pytest.approx(v, abs=1e-3, nan_ok=True), (key, k)
 
 
 def test_grid_files_keep_the_v2_formats(out):

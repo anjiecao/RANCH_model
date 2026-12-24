@@ -5,6 +5,8 @@ the cached outputs (and one live reference trajectory) against these pinned numb
 """
 import json
 import os
+import sys
+import tempfile
 
 import numpy as np
 import pandas as pd
@@ -16,12 +18,34 @@ P1 = f"{GF}/phase1"
 METRICS = ["eig_code", "eig_within", "kl", "mi", "surprisal_b"]
 
 
+def record_numbers(r):
+    """The headline numbers of export_paper_results.py's results.json that the golden pins."""
+    out = {}
+    for pop, rows in r["exp1"].items():
+        for row, v in rows.items():
+            out[f"exp1|{pop}|{row}"] = {k: v[k] for k in ("best_rmse", "best_r2", "best_r", "mean_rmse", "mean_r2")}
+    for row, v in r["exp2"].items():
+        for pop, rmse in (("infants", "rmse"), ("adults", "rmse_s")):
+            out[f"exp2|{pop}|{row}"] = dict(r=v[pop]["r"], r2=v[pop]["r2"], rmse=v[pop][rmse])
+    for s, v in r["joint_scaling"].items():
+        out[f"joint|{s}"] = {k: q["joint_rmse"] for k, q in v.items()}
+    return out
+
+
+def record():
+    sys.path.insert(0, f"{RANCH}/RANCH_model")
+    import export_paper_results as E
+    with tempfile.TemporaryDirectory() as d:
+        E.main(d)
+        return record_numbers(json.load(open(f"{d}/data/model_results/results.json")))
+
+
 def main():
-    g = {"_note": "pinned from the reproduction command's outputs of 2026-09-17 (job 44027063: infants, deterministic kinds) "
-                  "and the adult regeneration of 2026-09-18 (job 44122930): eq-15 fix; exemplar-mean window under noise; "
-                  "concept EIG; clamped linkings; infants re-evaluated at R32; adults on 120 log eps nodes, selected from a "
-                  "re-evaluated shortlist and reported on independent seeds over every stimulus pair (1180 x 4 rollouts in "
-                  "Exp 1, 845 x 12 in Exp 2; plan §0 #14, settings.QUADRATURE, pipeline.PAIRS)"}
+    g = {"_note": "infant and deterministic tables: jobs 45221411-13 (2026-09-25/26; 200 simulated samples per noisy test trial, no "
+                  "cap, R32; deterministic adult Exp 2 over every stimulus pair); adult tables: job 44122930 (2026-09-18/20; 120 log "
+                  "eps nodes, re-evaluated shortlist, independent seeds, every pair). 'record' is the December 2026 record that the "
+                  "manuscript uses: cells selected by cross-validation over participants, scored on the average of 8 independent "
+                  "runs (export_paper_results.py)"}
     sc = pd.read_csv(f"{P1}/infant_scores_main.csv")
     g["infant_main_best"] = {m: dict(r2=float(sc[sc.metric == m].pooled_r2.max()),
                                      rmse=float(sc[sc.metric == m].pooled_rmse.min())) for m in METRICS}
@@ -60,6 +84,7 @@ def main():
             s = ch[(ch.world == w) & (ch.channel == c)].set_index(["test_type", "t"]).y
             ratios[w][c] = [float(s[("deviant", t)] / s[("background", t)]) for t in (1, 5)]
     g["channel_ratios_t1_t5"] = ratios
+    g["record"] = record()
     json.dump(g, open(f"{HERE}/golden.json", "w"), indent=1)
     print("wrote tests/golden.json")
 
