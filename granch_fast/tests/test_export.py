@@ -33,7 +33,8 @@ def test_table1_agrees_with_results_json(out):
     for m in MODELS:
         assert t.loc[m, "infant_best_r2"] == pytest.approx(r["exp1"]["infants"][m]["best_r2"])
         assert t.loc[m, "adult_best_rmse"] == pytest.approx(r["exp1"]["adults"][m]["best_rmse"])
-    assert set(r["provisional_infant_rows"]) <= set(t.index)
+    assert set(r["infant_rows_past_horizon"]) == {"Total EIG"}                       # not a row of the manuscript's table
+    assert all(r["exp1"]["infants"][m]["simulated_samples"] == 400 for m in ("KL", "Surprisal"))
 
 
 def test_grid_files_keep_the_v2_formats(out):

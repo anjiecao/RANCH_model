@@ -1,9 +1,10 @@
 """Sherlock job behind two checks of 2026-12-17 (tasks, locks and takeover as adult_cv_selection.work):
   long    the infant cells of record for concept KL and surprisal put 22% and 7% of their expected looking past the 200
           simulated samples (the tail is integrated at the last simulated value). The 8 batches of the final stage of
-          infant_cv_selection.py are repeated with the same seeds and 400 simulated samples (Exp. 1 and Exp. 2). Batches
-          1-2 ran first (2026-12-17): concept KL moved (CV R2 .42 -> .46, first-trial samples 210 -> 172, .02% left past
-          the horizon), surprisal did not (.418 -> .424), so the 400-sample runs are the record for these two cells.
+          infant_cv_selection.py are repeated with the same seeds and 400 simulated samples (Exp. 1 and Exp. 2). With
+          all 8 batches (2026-12-24) neither fit changes: concept KL CV R2 .450 -> .447 (its looking times do: 209 -> 172
+          first-trial samples, .02% left past the horizon), surprisal .421 -> .422. The .42 -> .46 seen for concept KL in
+          batches 1-2 alone was batch noise. The 400-sample runs are the record for all four variables.
   joint   the cells in the 10 best pairs under each constraint of joint_scaling_paper.py, re-evaluated like the
           shortlists: infants on 32 fresh rollouts of every sequence (seeds 7_900_000 + i), adults on 4 rollouts of every
           stimulus pair (8_100_000 + i).
